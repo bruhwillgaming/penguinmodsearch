@@ -13,36 +13,35 @@
             height: 100vh;
             margin: 0;
             font-family: sans-serif;
-            background-color: #f0f2f5;
+            background: #fff;
         }
         h1 {
-            font-size: 4rem;
+            font-size: 3.5rem;
             margin-bottom: 20px;
             color: #333;
         }
-        .search-box {
+        .search-container {
             display: flex;
-            gap: 10px;
-        }
-        input[type="text"] {
-            width: 400px;
-            padding: 12px 20px;
-            font-size: 1rem;
             border: 1px solid #ccc;
             border-radius: 24px;
+            padding: 5px 20px;
+            width: 90%;
+            max-width: 500px;
+        }
+        input {
+            flex: 1;
+            border: none;
             outline: none;
+            padding: 10px;
+            font-size: 1.1rem;
         }
         button {
-            padding: 10px 20px;
-            font-size: 1rem;
-            background-color: #007bff;
-            color: white;
+            background: none;
             border: none;
-            border-radius: 24px;
+            color: #007bff;
+            font-weight: bold;
             cursor: pointer;
-        }
-        button:hover {
-            background-color: #0056b3;
+            font-size: 1rem;
         }
     </style>
 </head>
@@ -50,16 +49,28 @@
 
     <h1>PenguinMod Search</h1>
 
-    <!-- Action URL and Method updated for direct submission -->
-    <form action="https://search.brave.com/goggles" method="GET" class="search-box">
-        <input type="text" name="q" placeholder="Search..." required>
-        
-        <!-- These hidden inputs ensure the Goggles ID is always sent -->
-        <input type="hidden" name="source" value="web">
-        <input type="hidden" name="goggles_id" value="https://githubusercontent.com">
-        
-        <button type="submit">Search</button>
-    </form>
+    <div class="search-container">
+        <input type="text" id="query" placeholder="Search..." autofocus>
+        <button id="go">Search</button>
+    </div>
+
+    <script>
+        const input = document.getElementById('query');
+        const btn = document.getElementById('go');
+
+        function redirect() {
+            const val = encodeURIComponent(input.value);
+            if (!val) return;
+            
+            const target = `https://brave.com{val}&source=web&goggles_id=https%3A%2F%://githubusercontent.com%2Fbruhwillgaming%2F77aa8a2cc9578eb8564c14fd0f5795e2%2Fraw`;
+            
+            // Forces redirect in the same window/tab
+            window.location.href = target;
+        }
+
+        btn.onclick = redirect;
+        input.onkeydown = (e) => { if (e.key === 'Enter') redirect(); };
+    </script>
 
 </body>
 </html>
