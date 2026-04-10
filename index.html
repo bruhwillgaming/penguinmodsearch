@@ -50,21 +50,16 @@
 
     <h1>PenguinMod Search</h1>
 
-    <form id="searchForm" class="search-box">
-        <input type="text" id="query" placeholder="Search..." required>
+    <!-- Action URL and Method updated for direct submission -->
+    <form action="https://search.brave.com/goggles" method="GET" class="search-box">
+        <input type="text" name="q" placeholder="Search..." required>
+        
+        <!-- These hidden inputs ensure the Goggles ID is always sent -->
+        <input type="hidden" name="source" value="web">
+        <input type="hidden" name="goggles_id" value="https://githubusercontent.com">
+        
         <button type="submit">Search</button>
     </form>
-
-    <script>
-        document.getElementById('searchForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const q = encodeURIComponent(document.getElementById('query').value);
-            const goggleId = "https%3A%2F%2Fgist.githubusercontent.com%2Fbruhwillgaming%2F77aa8a2cc9578eb8564c14fd0f5795e2%2Fraw";
-            
-            // Redirects to Brave with your specific Goggles ID
-            window.location.href = `https://brave.com{q}&source=web&goggles_id=${goggleId}`;
-        });
-    </script>
 
 </body>
 </html>
